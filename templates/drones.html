@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drone Management</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+h1{
+background:#1e3a8a;
+color:white;
+padding:20px;
+}
+
+form{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+padding:10px 20px;
+background:#1e3a8a;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:70%;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚁 Drone Registration</h1>
+
+<form method="POST">
+
+<input name="drone_id" placeholder="Drone ID" required>
+<input name="model" placeholder="Model">
+<input name="manufacturer" placeholder="Manufacturer">
+<input name="max_flight_time" placeholder="Max Flight Time">
+<input name="max_payload" placeholder="Max Payload">
+
+<button type="submit">Add Drone</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Drone ID</th>
+<th>Model</th>
+<th>Manufacturer</th>
+<th>Flight Time</th>
+<th>Payload</th>
+<th>Action</th>
+</tr>
+
+{% for drone in drones %}
+
+<tr>
+<td>{{drone[0]}}</td>
+<td>{{drone[1]}}</td>
+<td>{{drone[2]}}</td>
+<td>{{drone[3]}}</td>
+<td>{{drone[4]}}</td>
+<td>
+<a href="/delete_drone/{{drone[0]}}">
+<button style="background:red;color:white;">Delete</button>
+</a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

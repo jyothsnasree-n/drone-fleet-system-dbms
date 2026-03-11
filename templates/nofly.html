@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>No Fly Zones</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+h1{
+background:#7c3aed;
+color:white;
+padding:20px;
+}
+
+form{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+padding:10px 20px;
+background:#7c3aed;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:60%;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚫 No-Fly Zones</h1>
+
+<form method="POST">
+
+<input name="zone_name" placeholder="Zone Name" required>
+
+<input name="latitude" placeholder="Latitude">
+
+<input name="longitude" placeholder="Longitude">
+
+<input name="radius" placeholder="Radius (meters)">
+
+<button type="submit">Add Zone</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Zone</th>
+<th>Latitude</th>
+<th>Longitude</th>
+<th>Radius</th>
+</tr>
+
+{% for zone in zones %}
+
+<tr>
+<td>{{zone[0]}}</td>
+<td>{{zone[1]}}</td>
+<td>{{zone[2]}}</td>
+<td>{{zone[3]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

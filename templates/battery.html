@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Battery Monitoring</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+h1{
+background:#dc2626;
+color:white;
+padding:20px;
+}
+
+form{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+padding:10px 20px;
+background:#dc2626;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:60%;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+.low{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🔋 Battery Monitoring</h1>
+
+<form method="POST">
+
+<input name="drone_id" placeholder="Drone ID" required>
+
+<input name="battery_level" placeholder="Battery Level (%)" required>
+
+<button type="submit">Add Battery Log</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Drone ID</th>
+<th>Battery Level</th>
+<th>Status</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{log[0]}}</td>
+
+<td>{{log[1]}}%</td>
+
+<td>
+{% if log[1]|int < 20 %}
+<span class="low">LOW BATTERY ⚠</span>
+{% else %}
+OK
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Collision Logs</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+h1{
+background:#ea580c;
+color:white;
+padding:20px;
+}
+
+form{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+padding:10px 20px;
+background:#ea580c;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:70%;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+.warning{
+color:red;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚁 Collision Monitoring</h1>
+
+<form method="POST">
+
+<input name="drone1" placeholder="Drone 1 ID" required>
+
+<input name="drone2" placeholder="Drone 2 ID" required>
+
+<input name="distance" placeholder="Distance (meters)" required>
+
+<button type="submit">Log Collision Risk</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>Drone 1</th>
+<th>Drone 2</th>
+<th>Distance</th>
+<th>Status</th>
+</tr>
+
+{% for log in logs %}
+
+<tr>
+
+<td>{{log[0]}}</td>
+<td>{{log[1]}}</td>
+<td>{{log[2]}} m</td>
+
+<td>
+{% if log[2]|int < 10 %}
+<span class="warning">HIGH RISK ⚠</span>
+{% else %}
+Safe
+{% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

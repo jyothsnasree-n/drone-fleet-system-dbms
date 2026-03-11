@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mission Scheduling</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+h1{
+background:#0f766e;
+color:white;
+padding:20px;
+}
+
+form{
+background:white;
+padding:20px;
+margin:20px auto;
+width:400px;
+border-radius:10px;
+box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+padding:10px 20px;
+background:#0f766e;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+width:80%;
+background:white;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🚁 Mission Scheduling</h1>
+
+<form method="POST">
+
+<input name="mission_type" placeholder="Mission Type" required>
+
+<input name="start_time" placeholder="Start Time">
+
+<input name="end_time" placeholder="End Time">
+
+<input name="origin" placeholder="Origin Location">
+
+<input name="destination" placeholder="Destination Location">
+
+<input name="priority" placeholder="Priority Level">
+
+<input name="drone_id" placeholder="Assigned Drone ID">
+
+<button type="submit">Create Mission</button>
+
+</form>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Mission</th>
+<th>Start</th>
+<th>End</th>
+<th>Origin</th>
+<th>Destination</th>
+<th>Drone</th>
+</tr>
+
+{% for mission in missions %}
+
+<tr>
+<td>{{mission[0]}}</td>
+<td>{{mission[1]}}</td>
+<td>{{mission[2]}}</td>
+<td>{{mission[3]}}</td>
+<td>{{mission[4]}}</td>
+<td>{{mission[5]}}</td>
+<td>{{mission[6]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
